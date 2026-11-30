@@ -6,7 +6,7 @@
     "teamKey": "Benešov B",
     "teamSlug": "benesov-b-muzi"
   },
-  "updatedAt": "2026-11-29T11:40:56+00:00",
+  "updatedAt": "2026-11-30T13:10:55+00:00",
   "lastMatch": {
     "round": 11,
     "date": "2026-11-27",
@@ -17,7 +17,16 @@
     "pins": "2609:2633",
     "url": "https://vysledky.kuzelky.cz/detail-zapasu/divize-as-2026-2027-kolo-11-tj-sokol-kostelec-nad-cernymi-lesy-a-muzi-tj-sokol-benesov-b-muzi"
   },
-  "nextMatch": null,
+  "nextMatch": {
+    "round": 12,
+    "date": "2026-12-02",
+    "time": "17:00",
+    "home": "TJ Sokol Benešov B",
+    "away": "KK Kosmonosy B",
+    "result": null,
+    "pins": null,
+    "url": "https://vysledky.kuzelky.cz/detail-zapasu/divize-as-2026-2027-kolo-12-tj-sokol-benesov-b-muzi-kk-kosmonosy-b-muzi"
+  },
   "table": {
     "columns": [
       "#",
@@ -219,9 +228,9 @@
   },
   "debug": {
     "matchesFound": 1,
-    "newPlayedCount": 1,
+    "newPlayedCount": 0,
     "storedPlayedCount": 12,
-    "futureCount": 0,
+    "futureCount": 1,
     "allMatchLinksFound": 7,
     "teamMatchLinksFound": 1,
     "teamKey": "Benešov B",
@@ -229,18 +238,29 @@
     "competitionUrl": "https://vysledky.kuzelky.cz/detail-souteze/divize-as-2026-2027",
     "sample": [
       {
-        "round": 11,
-        "date": "2026-11-27",
-        "time": "19:30",
-        "home": "TJ Sokol Kostelec nad Černými lesy A",
-        "away": "TJ Sokol Benešov B",
-        "result": "3:5",
-        "pins": "2609:2633",
-        "url": "https://vysledky.kuzelky.cz/detail-zapasu/divize-as-2026-2027-kolo-11-tj-sokol-kostelec-nad-cernymi-lesy-a-muzi-tj-sokol-benesov-b-muzi"
+        "round": 12,
+        "date": "2026-12-02",
+        "time": "17:00",
+        "home": "TJ Sokol Benešov B",
+        "away": "KK Kosmonosy B",
+        "result": null,
+        "pins": null,
+        "url": "https://vysledky.kuzelky.cz/detail-zapasu/divize-as-2026-2027-kolo-12-tj-sokol-benesov-b-muzi-kk-kosmonosy-b-muzi"
       }
     ]
   },
-  "futureMatches": [],
+  "futureMatches": [
+    {
+      "round": 12,
+      "date": "2026-12-02",
+      "time": "17:00",
+      "home": "TJ Sokol Benešov B",
+      "away": "KK Kosmonosy B",
+      "result": null,
+      "pins": null,
+      "url": "https://vysledky.kuzelky.cz/detail-zapasu/divize-as-2026-2027-kolo-12-tj-sokol-benesov-b-muzi-kk-kosmonosy-b-muzi"
+    }
+  ],
   "pastMatches": [
     {
       "round": 1,
