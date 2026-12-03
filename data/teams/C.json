@@ -6,7 +6,7 @@
     "teamKey": "Benešov C",
     "teamSlug": "tj-sokol-benesov-c-muzi"
   },
-  "updatedAt": "2026-12-01T20:40:37+00:00",
+  "updatedAt": "2026-12-03T01:50:53+00:00",
   "lastMatch": {
     "round": 11,
     "date": "2026-11-26",
@@ -113,6 +113,19 @@
       ],
       [
         "7.",
+        "TJ Sparta Kutná Hora C",
+        "12",
+        "5",
+        "0",
+        "7",
+        "43.5:51.5",
+        "60:82",
+        "2370.7",
+        "10",
+        "-4"
+      ],
+      [
+        "8.",
         "Kuželky Tehovec B",
         "10",
         "4",
@@ -125,7 +138,7 @@
         "-2"
       ],
       [
-        "8.",
+        "9.",
         "KK Kosmonosy D",
         "10",
         "4",
@@ -138,28 +151,15 @@
         "-2"
       ],
       [
-        "9.",
-        "TJ Sparta Kutná Hora C",
-        "11",
-        "4",
-        "0",
-        "7",
-        "37:50",
-        "54:76",
-        "2372.0",
-        "8",
-        "-4"
-      ],
-      [
         "10.",
         "TJ Sokol Kostelec nad Černými lesy B",
-        "10",
+        "11",
         "3",
         "1",
-        "6",
-        "31:49",
-        "49:71",
-        "2358.5",
+        "7",
+        "32.5:55.5",
+        "55:77",
+        "2354.9",
         "7",
         "-1"
       ],
@@ -205,27 +205,16 @@
     ]
   },
   "debug": {
-    "matchesFound": 1,
-    "newPlayedCount": 1,
+    "matchesFound": 0,
+    "newPlayedCount": 0,
     "storedPlayedCount": 11,
     "futureCount": 0,
     "allMatchLinksFound": 6,
-    "teamMatchLinksFound": 1,
+    "teamMatchLinksFound": 0,
     "teamKey": "Benešov C",
     "teamSlug": "tj-sokol-benesov-c-muzi",
     "competitionUrl": "https://vysledky.kuzelky.cz/detail-souteze/krajsky-prebor-1-tridy-2026-2027",
-    "sample": [
-      {
-        "round": 11,
-        "date": "2026-11-26",
-        "time": "18:00",
-        "home": "TJ Sokol Kostelec nad Černými lesy B",
-        "away": "TJ Sokol Benešov C",
-        "result": "6:2",
-        "pins": "2547:2467",
-        "url": "https://vysledky.kuzelky.cz/detail-zapasu/krajsky-prebor-1-tridy-2026-2027-kolo-11-tj-sokol-kostelec-nad-cernymi-lesy-b-muzi-tj-sokol-benesov-c-muzi"
-      }
-    ]
+    "sample": []
   },
   "futureMatches": [],
   "pastMatches": [
