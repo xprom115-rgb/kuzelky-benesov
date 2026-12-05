@@ -6,16 +6,16 @@
     "teamKey": "Benešov",
     "teamSlug": "tj-sokol-benesov-muzi"
   },
-  "updatedAt": "2026-12-04T04:00:28+00:00",
+  "updatedAt": "2026-12-05T11:39:01+00:00",
   "lastMatch": {
-    "round": 10,
-    "date": "2026-11-28",
+    "round": 11,
+    "date": "2026-12-05",
     "time": "10:00",
-    "home": "TJ Sokol Benešov",
-    "away": "TJ Dobřany",
-    "result": "7:1",
-    "pins": "3258:3116",
-    "url": "https://vysledky.kuzelky.cz/detail-zapasu/3-klm-a-2026-2027-kolo-10-tj-sokol-benesov-muzi-tj-dobrany-muzi"
+    "home": "SKK Podbořany",
+    "away": "TJ Sokol Benešov",
+    "result": "5:3",
+    "pins": "2266:2218",
+    "url": "https://vysledky.kuzelky.cz/detail-zapasu/3-klm-a-2026-2027-kolo-11-skk-podborany-muzi-tj-sokol-benesov-muzi"
   },
   "nextMatch": null,
   "table": {
@@ -178,7 +178,7 @@
       ],
       [
         "12.",
-        "Sokol Teplá",
+        "TJ Sokol Teplá",
         "10",
         "1",
         "2",
@@ -194,7 +194,7 @@
   "debug": {
     "matchesFound": 1,
     "newPlayedCount": 1,
-    "storedPlayedCount": 10,
+    "storedPlayedCount": 11,
     "futureCount": 0,
     "allMatchLinksFound": 6,
     "teamMatchLinksFound": 1,
@@ -203,14 +203,14 @@
     "competitionUrl": "https://vysledky.kuzelky.cz/detail-souteze/3-klm-a-2026-2027",
     "sample": [
       {
-        "round": 10,
-        "date": "2026-11-28",
+        "round": 11,
+        "date": "2026-12-05",
         "time": "10:00",
-        "home": "TJ Sokol Benešov",
-        "away": "TJ Dobřany",
-        "result": "7:1",
-        "pins": "3258:3116",
-        "url": "https://vysledky.kuzelky.cz/detail-zapasu/3-klm-a-2026-2027-kolo-10-tj-sokol-benesov-muzi-tj-dobrany-muzi"
+        "home": "SKK Podbořany",
+        "away": "TJ Sokol Benešov",
+        "result": "5:3",
+        "pins": "2266:2218",
+        "url": "https://vysledky.kuzelky.cz/detail-zapasu/3-klm-a-2026-2027-kolo-11-skk-podborany-muzi-tj-sokol-benesov-muzi"
       }
     ]
   },
@@ -315,6 +315,16 @@
       "result": "7:1",
       "pins": "3258:3116",
       "url": "https://vysledky.kuzelky.cz/detail-zapasu/3-klm-a-2026-2027-kolo-10-tj-sokol-benesov-muzi-tj-dobrany-muzi"
+    },
+    {
+      "round": 11,
+      "date": "2026-12-05",
+      "time": "10:00",
+      "home": "SKK Podbořany",
+      "away": "TJ Sokol Benešov",
+      "result": "5:3",
+      "pins": "2266:2218",
+      "url": "https://vysledky.kuzelky.cz/detail-zapasu/3-klm-a-2026-2027-kolo-11-skk-podborany-muzi-tj-sokol-benesov-muzi"
     }
   ],
   "tableStatus": "updated"
