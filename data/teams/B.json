@@ -6,16 +6,16 @@
     "teamKey": "Benešov B",
     "teamSlug": "benesov-b-muzi"
   },
-  "updatedAt": "2026-12-08T14:03:36+00:00",
+  "updatedAt": "2026-12-09T16:09:52+00:00",
   "lastMatch": {
-    "round": 12,
-    "date": "2026-12-02",
+    "round": 13,
+    "date": "2026-12-11",
     "time": "17:00",
-    "home": "TJ Sokol Benešov B",
-    "away": "KK Kosmonosy B",
-    "result": "6:2",
-    "pins": "2588:2505",
-    "url": "https://vysledky.kuzelky.cz/detail-zapasu/divize-as-2026-2027-kolo-12-tj-sokol-benesov-b-muzi-kk-kosmonosy-b-muzi"
+    "home": "TJ Kovohutě Příbram A",
+    "away": "TJ Sokol Benešov B",
+    "result": "8:0",
+    "pins": "2539:2277",
+    "url": "https://vysledky.kuzelky.cz/detail-zapasu/divize-as-2026-2027-kolo-13-tj-kovohute-pribram-a-muzi-tj-sokol-benesov-b-muzi"
   },
   "nextMatch": null,
   "table": {
@@ -101,13 +101,13 @@
       [
         "6.",
         "TJ Sokol Benešov B",
-        "12",
+        "13",
         "6",
         "1",
-        "5",
-        "48:48",
-        "76:68",
-        "2587.2",
+        "6",
+        "48:56",
+        "78.5:77.5",
+        "2542.9",
         "13",
         "-1"
       ],
@@ -139,6 +139,19 @@
       ],
       [
         "9.",
+        "TJ Kovohutě Příbram A",
+        "13",
+        "5",
+        "0",
+        "8",
+        "52:52",
+        "82:74",
+        "2514.1",
+        "10",
+        "-2"
+      ],
+      [
+        "10.",
         "KK Vlašim B",
         "12",
         "4",
@@ -149,19 +162,6 @@
         "2470.7",
         "9",
         "-1"
-      ],
-      [
-        "10.",
-        "TJ Kovohutě Příbram A",
-        "12",
-        "4",
-        "0",
-        "8",
-        "44:52",
-        "72.5:71.5",
-        "2513.8",
-        "8",
-        "-2"
       ],
       [
         "11.",
@@ -220,7 +220,7 @@
   "debug": {
     "matchesFound": 1,
     "newPlayedCount": 1,
-    "storedPlayedCount": 13,
+    "storedPlayedCount": 14,
     "futureCount": 0,
     "allMatchLinksFound": 7,
     "teamMatchLinksFound": 1,
@@ -229,14 +229,14 @@
     "competitionUrl": "https://vysledky.kuzelky.cz/detail-souteze/divize-as-2026-2027",
     "sample": [
       {
-        "round": 12,
-        "date": "2026-12-02",
+        "round": 13,
+        "date": "2026-12-11",
         "time": "17:00",
-        "home": "TJ Sokol Benešov B",
-        "away": "KK Kosmonosy B",
-        "result": "6:2",
-        "pins": "2588:2505",
-        "url": "https://vysledky.kuzelky.cz/detail-zapasu/divize-as-2026-2027-kolo-12-tj-sokol-benesov-b-muzi-kk-kosmonosy-b-muzi"
+        "home": "TJ Kovohutě Příbram A",
+        "away": "TJ Sokol Benešov B",
+        "result": "8:0",
+        "pins": "2539:2277",
+        "url": "https://vysledky.kuzelky.cz/detail-zapasu/divize-as-2026-2027-kolo-13-tj-kovohute-pribram-a-muzi-tj-sokol-benesov-b-muzi"
       }
     ]
   },
@@ -371,6 +371,16 @@
       "result": "6:2",
       "pins": "2588:2505",
       "url": "https://vysledky.kuzelky.cz/detail-zapasu/divize-as-2026-2027-kolo-12-tj-sokol-benesov-b-muzi-kk-kosmonosy-b-muzi"
+    },
+    {
+      "round": 13,
+      "date": "2026-12-11",
+      "time": "17:00",
+      "home": "TJ Kovohutě Příbram A",
+      "away": "TJ Sokol Benešov B",
+      "result": "8:0",
+      "pins": "2539:2277",
+      "url": "https://vysledky.kuzelky.cz/detail-zapasu/divize-as-2026-2027-kolo-13-tj-kovohute-pribram-a-muzi-tj-sokol-benesov-b-muzi"
     }
   ],
   "tableStatus": "updated"
