@@ -6,7 +6,7 @@
     "teamKey": "Benešov C",
     "teamSlug": "tj-sokol-benesov-c-muzi"
   },
-  "updatedAt": "2026-12-10T17:53:33+00:00",
+  "updatedAt": "2026-12-11T19:11:08+00:00",
   "lastMatch": {
     "round": 11,
     "date": "2026-11-26",
@@ -17,16 +17,7 @@
     "pins": "2547:2467",
     "url": "https://vysledky.kuzelky.cz/detail-zapasu/krajsky-prebor-1-tridy-2026-2027-kolo-11-tj-sokol-kostelec-nad-cernymi-lesy-b-muzi-tj-sokol-benesov-c-muzi"
   },
-  "nextMatch": {
-    "round": 13,
-    "date": "2026-12-11",
-    "time": "17:30",
-    "home": "Kuželky Tehovec B",
-    "away": "TJ Sokol Benešov C",
-    "result": null,
-    "pins": null,
-    "url": "https://vysledky.kuzelky.cz/detail-zapasu/krajsky-prebor-1-tridy-2026-2027-kolo-13-kuzelky-tehovec-b-muzi-tj-sokol-benesov-c-muzi"
-  },
+  "nextMatch": null,
   "table": {
     "columns": [
       "#",
@@ -84,28 +75,28 @@
       [
         "4.",
         "TJ Sparta Kutná Hora B",
-        "11",
+        "12",
         "8",
         "0",
-        "3",
-        "55.5:32.5",
-        "74.5:57.5",
-        "2557.3",
+        "4",
+        "58.5:37.5",
+        "79:65",
+        "2559.0",
         "16",
-        "+4"
+        "+2"
       ],
       [
         "5.",
         "KK Vlašim C",
-        "11",
+        "12",
         "6",
-        "1",
+        "2",
         "4",
-        "41:47",
-        "63.5:68.5",
-        "2469.7",
-        "13",
-        "+1"
+        "45:51",
+        "69.5:74.5",
+        "2468.1",
+        "14",
+        "+2"
       ],
       [
         "6.",
@@ -123,15 +114,15 @@
       [
         "7.",
         "KK Kosmonosy D",
-        "11",
-        "5",
+        "12",
+        "6",
         "0",
         "6",
-        "43:45",
-        "66:66",
-        "2507.5",
-        "10",
-        "-2"
+        "48:48",
+        "73.5:70.5",
+        "2528.7",
+        "12",
+        "0"
       ],
       [
         "8.",
@@ -162,15 +153,15 @@
       [
         "10.",
         "TJ Sokol Kostelec nad Černými lesy B",
-        "11",
+        "12",
         "3",
-        "1",
+        "2",
         "7",
-        "32.5:55.5",
-        "55:77",
-        "2354.9",
-        "7",
-        "-1"
+        "36.5:59.5",
+        "61:83",
+        "2352.4",
+        "8",
+        "-2"
       ],
       [
         "11.",
@@ -214,40 +205,18 @@
     ]
   },
   "debug": {
-    "matchesFound": 1,
+    "matchesFound": 0,
     "newPlayedCount": 0,
     "storedPlayedCount": 11,
-    "futureCount": 1,
+    "futureCount": 0,
     "allMatchLinksFound": 6,
     "teamMatchLinksFound": 1,
     "teamKey": "Benešov C",
     "teamSlug": "tj-sokol-benesov-c-muzi",
     "competitionUrl": "https://vysledky.kuzelky.cz/detail-souteze/krajsky-prebor-1-tridy-2026-2027",
-    "sample": [
-      {
-        "round": 13,
-        "date": "2026-12-11",
-        "time": "17:30",
-        "home": "Kuželky Tehovec B",
-        "away": "TJ Sokol Benešov C",
-        "result": null,
-        "pins": null,
-        "url": "https://vysledky.kuzelky.cz/detail-zapasu/krajsky-prebor-1-tridy-2026-2027-kolo-13-kuzelky-tehovec-b-muzi-tj-sokol-benesov-c-muzi"
-      }
-    ]
+    "sample": []
   },
-  "futureMatches": [
-    {
-      "round": 13,
-      "date": "2026-12-11",
-      "time": "17:30",
-      "home": "Kuželky Tehovec B",
-      "away": "TJ Sokol Benešov C",
-      "result": null,
-      "pins": null,
-      "url": "https://vysledky.kuzelky.cz/detail-zapasu/krajsky-prebor-1-tridy-2026-2027-kolo-13-kuzelky-tehovec-b-muzi-tj-sokol-benesov-c-muzi"
-    }
-  ],
+  "futureMatches": [],
   "pastMatches": [
     {
       "round": 1,
