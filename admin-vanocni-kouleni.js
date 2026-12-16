@@ -1,6 +1,6 @@
 import { db, auth } from "./firebase-config.js";
 import {
-  doc, getDoc, setDoc, collection, onSnapshot, deleteDoc,
+  doc, getDoc, getDocs, setDoc, collection, onSnapshot, deleteDoc,
   serverTimestamp, writeBatch, updateDoc
 } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
 import {
@@ -13,8 +13,6 @@ const configRef = doc(db, "vanocni_kouleni", "config");
 const login = $("admin-login"), panel = $("admin-panel"), eventsEl = $("vk-events");
 const list = $("vk-list"), filter = $("vk-filter"), msg = $("vk-message");
 let reservations = [], results = [], stopReservations = null, stopResults = null;
-// Export povolíme až po úspěšném načtení výsledků z Firestore.
-let resultsLoaded = false;
 
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = iso => { if (!iso) return ""; const [y,m,d] = iso.split("-"); return `${d}.${m}.${y}`; };
@@ -123,44 +121,98 @@ async function saveConfig(){
   try { await setDoc(configRef,{title:$("vk-title").value.trim()||"Vánoční koulení",invitationPdf:$("vk-pdf").value.trim(),published:$("vk-published").checked,registrationOpen:$("vk-open").checked,events,updatedAt:serverTimestamp()},{merge:false}); msg.textContent="Nastavení bylo uloženo."; renderFilter(events); }
   catch(e){msg.textContent=errorText("Uložení nastavení se nepodařilo",e);}
 }
-// Trvalý archiv: pouze čte již načtené výsledky a stáhne lokální JSON.
-function exportResults2026() {
-  const status = $("score-export-message");
-  if (!isCurrentAdmin()) { status.textContent = "Export je dostupný pouze administrátorovi."; return; }
-  if (!resultsLoaded) { status.textContent = "Výsledky ještě nejsou načtené. Počkejte nebo stránku obnovte."; return; }
-  if (!results.length) { status.textContent = "Ve Firestore nejsou žádné výsledky. Prázdný archiv nebyl vytvořen."; return; }
-  const archive = {
-    event: "Vánoční koulení", year: 2026,
-    exportedAt: new Date().toISOString(),
-    count: results.length,
-    results: results.map(({id, data}) => ({
-      id, reservationId: data.reservationId ?? id,
-      name: data.name ?? "", playerType: data.playerType ?? "",
-      gender: data.gender ?? "", pins: data.pins,
-      zeros: data.zeros, hundreds: data.hundreds
-    }))
-  };
-  const blob = new Blob([JSON.stringify(archive, null, 2)], {type: "application/json;charset=utf-8"});
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url; link.download = "vanocni-kouleni-2026.json";
-  document.body.appendChild(link); link.click(); link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
-  status.textContent = `Připraven archiv ${archive.count} výsledků. Zkontrolujte stažený soubor.`;
+
+// Bezpečné vyčištění: kontrola exportu proti čerstvému snímku Firestore.
+const cleanupCollections = ["vanocni_kouleni_results", "vanocni_kouleni_reservations", "vanocni_kouleni_names", "vanocni_kouleni"];
+const cleanupStatus = $("vk-cleanup-status");
+let checkedCleanup = null;
+const archiveFields = ["name", "playerType", "gender", "pins", "zeros", "hundreds"];
+function normalizedResults(rows) {
+  return rows.map(({id,data}) => ({id, ...Object.fromEntries(archiveFields.map(k => [k, data[k] ?? null]))}))
+    .sort((a,b) => a.id.localeCompare(b.id));
 }
+function downloadArchive() {
+  if (!isCurrentAdmin()) return cleanupStatus.textContent = "Přístup odepřen.";
+  if (!results.length) return cleanupStatus.textContent = "Výsledky nejsou načtené nebo jsou prázdné.";
+  const payload = {event:"Vánoční koulení",year:2026,exportedAt:new Date().toISOString(),count:results.length,
+    results:results.map(({id,data})=>({id,reservationId:data.reservationId??id,...Object.fromEntries(archiveFields.map(k=>[k,data[k]??null]))}))};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
+  const a=document.createElement("a");a.href=url;a.download="vanocni-kouleni-2026.json";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  cleanupStatus.textContent=`Stažen archiv ${results.length} výsledků. Nahrajte jej na web a vytvořte zálohu.`;
+}
+function invalidateCleanup(){checkedCleanup=null;$("vk-delete-year").disabled=true;}
+async function readCleanupSnapshot(){
+  const entries=await Promise.all(cleanupCollections.map(async name=>[name,await getDocs(collection(db,name))]));
+  return Object.fromEntries(entries);
+}
+async function checkCleanup(){
+  invalidateCleanup();
+  if(!isCurrentAdmin())return cleanupStatus.textContent="Přístup odepřen.";
+  const file=$("vk-archive-file").files[0];
+  if(!file)return cleanupStatus.textContent="Vyberte uložený archivní JSON.";
+  try{
+    const archive=JSON.parse(await file.text());
+    if(archive.year!==2026||!Array.isArray(archive.results)||archive.count!==archive.results.length||!archive.results.length)
+      throw new Error("Archiv má neplatný rok, počet nebo strukturu.");
+    const snaps=await readCleanupSnapshot();
+    const current=snaps.vanocni_kouleni_results.docs.map(d=>({id:d.id,data:d.data()}));
+    const archived=archive.results.map(r=>({id:r.id,data:r}));
+    if(JSON.stringify(normalizedResults(current))!==JSON.stringify(normalizedResults(archived)))
+      throw new Error("Archiv neodpovídá aktuálním výsledkům ve Firestore. Udělejte nový export a aktualizujte veřejný archiv.");
+    checkedCleanup={signature:JSON.stringify(normalizedResults(current)),counts:Object.fromEntries(cleanupCollections.map(n=>[n,snaps[n].size]))};
+    cleanupStatus.textContent="Kontrola OK. Počty dokumentů: "+cleanupCollections.map(n=>n+": "+snaps[n].size).join(", ")+". Pro smazání potvrďte archiv a napište SMAZAT 2026.";
+    updateCleanupButton();
+  }catch(e){cleanupStatus.textContent="Kontrola neprošla: "+e.message;}
+}
+function updateCleanupButton(){
+  $("vk-delete-year").disabled=!(checkedCleanup&&$("vk-archive-confirm").checked&&$("vk-cleanup-confirm").value.trim()==="SMAZAT 2026"&&isCurrentAdmin());
+}
+async function deleteYear(){
+  if(!checkedCleanup||$("vk-delete-year").disabled||!isCurrentAdmin())return;
+  const expected=checkedCleanup;
+  invalidateCleanup();
+  if(!confirm("NEVRATNÉ MAZÁNÍ: odstranit výsledky, registrace, jména a konfiguraci Vánočního koulení z Firestore? Veřejný archiv zůstane pouze v JSON na webu."))return;
+  $("vk-check-cleanup").disabled=true;
+  try{
+    const snaps=await readCleanupSnapshot();
+    const live=snaps.vanocni_kouleni_results.docs.map(d=>({id:d.id,data:d.data()}));
+    if(JSON.stringify(normalizedResults(live))!==expected.signature||cleanupCollections.some(n=>snaps[n].size!==expected.counts[n]))
+      throw new Error("Data se od kontroly změnila. Spusťte kontrolu znovu.");
+    // Firestore batch: nejvýše 400 operací na dávku, aby zůstal prostor pod limity.
+    const refs=cleanupCollections.flatMap(n=>snaps[n].docs.map(d=>d.ref));
+    let deleted=0;
+    for(let i=0;i<refs.length;i+=400){
+      const batch=writeBatch(db);
+      refs.slice(i,i+400).forEach(ref=>batch.delete(ref));
+      await batch.commit();deleted+=Math.min(400,refs.length-i);
+      cleanupStatus.textContent=`Smazáno ${deleted} z ${refs.length} dokumentů. Nezavírejte stránku.`;
+    }
+    cleanupStatus.textContent=`Hotovo. Odstraněno ${deleted} dokumentů. Archivní JSON na webu nebyl změněn.`;
+    $("vk-cleanup-confirm").value="";$("vk-archive-confirm").checked=false;
+  }catch(e){cleanupStatus.textContent="Mazání nebylo dokončeno: "+e.message+". Zkontrolujte Firestore; část dokumentů již mohla být odstraněna.";}
+  finally{$("vk-check-cleanup").disabled=false;}
+}
+$("vk-export-archive").onclick=downloadArchive;
+$("vk-check-cleanup").onclick=checkCleanup;
+$("vk-delete-year").onclick=deleteYear;
+$("vk-archive-file").onchange=invalidateCleanup;
+$("vk-archive-confirm").onchange=updateCleanupButton;
+$("vk-cleanup-confirm").oninput=updateCleanupButton;
+
 function startListeners(){
   stopReservations?.(); stopResults?.();
-  resultsLoaded = false;
   stopReservations=onSnapshot(collection(db,"vanocni_kouleni_reservations"),snap=>{reservations=snap.docs.map(d=>({id:d.id,data:d.data()}));renderList();renderScorePlayers();},e=>msg.textContent=errorText("Registrace nelze načíst",e));
-  stopResults=onSnapshot(collection(db,"vanocni_kouleni_results"),snap=>{results=snap.docs.map(d=>({id:d.id,data:d.data()}));resultsLoaded=true;renderScorePlayers();renderScoreResults();},e=>{resultsLoaded=false;scoreMsg.textContent=errorText("Výsledky nelze načíst",e);});
+  stopResults=onSnapshot(collection(db,"vanocni_kouleni_results"),snap=>{results=snap.docs.map(d=>({id:d.id,data:d.data()}));renderScorePlayers();renderScoreResults();},e=>scoreMsg.textContent=errorText("Výsledky nelze načíst",e));
 }
 
 $("vk-add-pre").onclick=()=>eventRow(); $("vk-save").onclick=saveConfig; $("vk-refresh").onclick=loadConfig; filter.onchange=renderList;
-scoreType.onchange=renderScorePlayers; scoreGender.onchange=renderScorePlayers; $("score-save").onclick=saveScore; $("score-print").onclick=()=>window.print(); $("score-export-2026").onclick=exportResults2026;
+scoreType.onchange=renderScorePlayers; scoreGender.onchange=renderScorePlayers; $("score-save").onclick=saveScore; $("score-print").onclick=()=>window.print();
 $("admin-login-btn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("admin-email").value.trim(),$("admin-pass").value);}catch(e){$("admin-login-msg").textContent=errorText("Přihlášení selhalo",e);}};
 $("admin-logout-btn").onclick=()=>signOut(auth);
 onAuthStateChanged(auth,user=>{
+  invalidateCleanup();
   login.hidden=!!user; panel.hidden=!user;
   if(user){ $("admin-session").textContent=`Přihlášené UID: ${user.uid}${user.uid===ADMIN_UID?" (admin)":" (není povolený admin)"}`; loadConfig(); startListeners(); }
-  else { stopReservations?.(); stopResults?.(); resultsLoaded=false; results=[]; }
+  else { stopReservations?.(); stopResults?.(); }
 });
