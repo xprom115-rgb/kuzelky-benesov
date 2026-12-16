@@ -13,6 +13,8 @@ const configRef = doc(db, "vanocni_kouleni", "config");
 const login = $("admin-login"), panel = $("admin-panel"), eventsEl = $("vk-events");
 const list = $("vk-list"), filter = $("vk-filter"), msg = $("vk-message");
 let reservations = [], results = [], stopReservations = null, stopResults = null;
+// Export povolíme až po úspěšném načtení výsledků z Firestore.
+let resultsLoaded = false;
 
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = iso => { if (!iso) return ""; const [y,m,d] = iso.split("-"); return `${d}.${m}.${y}`; };
@@ -121,18 +123,44 @@ async function saveConfig(){
   try { await setDoc(configRef,{title:$("vk-title").value.trim()||"Vánoční koulení",invitationPdf:$("vk-pdf").value.trim(),published:$("vk-published").checked,registrationOpen:$("vk-open").checked,events,updatedAt:serverTimestamp()},{merge:false}); msg.textContent="Nastavení bylo uloženo."; renderFilter(events); }
   catch(e){msg.textContent=errorText("Uložení nastavení se nepodařilo",e);}
 }
+// Trvalý archiv: pouze čte již načtené výsledky a stáhne lokální JSON.
+function exportResults2026() {
+  const status = $("score-export-message");
+  if (!isCurrentAdmin()) { status.textContent = "Export je dostupný pouze administrátorovi."; return; }
+  if (!resultsLoaded) { status.textContent = "Výsledky ještě nejsou načtené. Počkejte nebo stránku obnovte."; return; }
+  if (!results.length) { status.textContent = "Ve Firestore nejsou žádné výsledky. Prázdný archiv nebyl vytvořen."; return; }
+  const archive = {
+    event: "Vánoční koulení", year: 2026,
+    exportedAt: new Date().toISOString(),
+    count: results.length,
+    results: results.map(({id, data}) => ({
+      id, reservationId: data.reservationId ?? id,
+      name: data.name ?? "", playerType: data.playerType ?? "",
+      gender: data.gender ?? "", pins: data.pins,
+      zeros: data.zeros, hundreds: data.hundreds
+    }))
+  };
+  const blob = new Blob([JSON.stringify(archive, null, 2)], {type: "application/json;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url; link.download = "vanocni-kouleni-2026.json";
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  status.textContent = `Připraven archiv ${archive.count} výsledků. Zkontrolujte stažený soubor.`;
+}
 function startListeners(){
   stopReservations?.(); stopResults?.();
+  resultsLoaded = false;
   stopReservations=onSnapshot(collection(db,"vanocni_kouleni_reservations"),snap=>{reservations=snap.docs.map(d=>({id:d.id,data:d.data()}));renderList();renderScorePlayers();},e=>msg.textContent=errorText("Registrace nelze načíst",e));
-  stopResults=onSnapshot(collection(db,"vanocni_kouleni_results"),snap=>{results=snap.docs.map(d=>({id:d.id,data:d.data()}));renderScorePlayers();renderScoreResults();},e=>scoreMsg.textContent=errorText("Výsledky nelze načíst",e));
+  stopResults=onSnapshot(collection(db,"vanocni_kouleni_results"),snap=>{results=snap.docs.map(d=>({id:d.id,data:d.data()}));resultsLoaded=true;renderScorePlayers();renderScoreResults();},e=>{resultsLoaded=false;scoreMsg.textContent=errorText("Výsledky nelze načíst",e);});
 }
 
 $("vk-add-pre").onclick=()=>eventRow(); $("vk-save").onclick=saveConfig; $("vk-refresh").onclick=loadConfig; filter.onchange=renderList;
-scoreType.onchange=renderScorePlayers; scoreGender.onchange=renderScorePlayers; $("score-save").onclick=saveScore; $("score-print").onclick=()=>window.print();
+scoreType.onchange=renderScorePlayers; scoreGender.onchange=renderScorePlayers; $("score-save").onclick=saveScore; $("score-print").onclick=()=>window.print(); $("score-export-2026").onclick=exportResults2026;
 $("admin-login-btn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("admin-email").value.trim(),$("admin-pass").value);}catch(e){$("admin-login-msg").textContent=errorText("Přihlášení selhalo",e);}};
 $("admin-logout-btn").onclick=()=>signOut(auth);
 onAuthStateChanged(auth,user=>{
   login.hidden=!!user; panel.hidden=!user;
   if(user){ $("admin-session").textContent=`Přihlášené UID: ${user.uid}${user.uid===ADMIN_UID?" (admin)":" (není povolený admin)"}`; loadConfig(); startListeners(); }
-  else { stopReservations?.(); stopResults?.(); }
+  else { stopReservations?.(); stopResults?.(); resultsLoaded=false; results=[]; }
 });
