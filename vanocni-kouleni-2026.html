@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vánoční koulení 2026 | Kuželky Benešov</title><link rel="stylesheet" href="./style.css?v=13"><style>
+.archive-wrap{max-width:1050px;margin:24px auto;padding:0 16px 40px}.archive-lead{opacity:.9}.archive-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:24px}.archive-tile{display:block;padding:26px 22px;border:1px solid rgba(255,215,0,.45);border-radius:16px;background:rgba(20,24,48,.86);color:#fff;text-decoration:none;box-shadow:0 6px 20px #0002}.archive-tile h2{color:#ffd700;margin:8px 0}.archive-tile:hover,.archive-tile:focus-visible{border-color:#ffd700;transform:translateY(-2px)}.archive-tile[aria-disabled="true"]{opacity:.6;cursor:default}.archive-card{background:rgba(20,24,48,.86);border:1px solid rgba(255,215,0,.35);border-radius:14px;padding:18px;margin:20px 0}.archive-card h2{color:#ffd700}.archive-scroll{overflow-x:auto}.archive-table{width:100%;border-collapse:collapse;min-width:520px}.archive-table th,.archive-table td{padding:10px;border-bottom:1px solid #ffffff35;text-align:right}.archive-table th:nth-child(2),.archive-table td:nth-child(2){text-align:left}.archive-table thead{background:#273064}.archive-table tbody tr:nth-child(even){background:#ffffff0b}.archive-meta{font-size:.9rem;opacity:.88}.archive-back{display:inline-block;margin:8px 0;color:#ffd700}.archive-status{padding:12px;border-radius:8px;background:#263160} @media print{nav,header,.archive-back,footer{display:none!important}body{background:#fff!important;color:#000!important}.archive-card{color:#000;background:#fff;border:1px solid #777;break-inside:avoid}.archive-card h2{color:#000}.archive-table thead{background:#ddd;color:#000}.archive-table th,.archive-table td{border-bottom:1px solid #999}}
+</style></head><body><header><div class="header-left"><img src="./logo.jpg" class="logo" alt="Logo Kuželky Benešov"></div><div class="header-title">Kuželky Benešov</div><div class="header-right"></div></header><nav aria-label="Hlavní navigace"><ul><li><a href="index.html">Domů</a></li><li><a href="aktuality.html">Aktuality</a></li><li><a href="historie.html">Historie</a></li><li><a href="druzstva.html">Družstva</a></li><li><a href="rezervace.html">Rezervace</a></li><li><a href="habadura.html">Habaďůra</a></li><li><a href="turnaje.html" aria-current="page">Turnaje</a></li><li><a href="kontakty.html">Kontakty</a></li><li><a href="admin.html">Admin</a></li></ul></nav><main class="archive-wrap"><a class="archive-back" href="vanocni-kouleni-archiv.html">← Zpět na Vánoční koulení</a><h1>Vánoční koulení 2026</h1><p class="archive-lead">Výsledková listina ze samostatného archivního souboru. Nevyžaduje přístup do Firebase.</p><p class="archive-meta" id="archive-summary">Načítám archiv…</p><div id="archive-status" class="archive-status" role="status" aria-live="polite">Načítám výsledky…</div><div id="archive-groups"></div></main><footer>© Kuželky Benešov – 2026</footer><script>
+// Veřejný archiv používá výhradně lokální JSON. Firestore se nenačítá.
+(async function(){
+ const status=document.getElementById('archive-status');
+ const summary=document.getElementById('archive-summary');
+ const container=document.getElementById('archive-groups');
+ const categories=[['registered','men','Registrovaní muži'],['registered','women','Registrované ženy'],['unregistered','men','Neregistrovaní muži'],['unregistered','women','Neregistrované ženy']];
+ const cell=(row,text,tag='td')=>{const el=document.createElement(tag);el.textContent=String(text);row.appendChild(el);};
+ try{
+  const response=await fetch('./vanocni-kouleni-2026.json',{cache:'no-cache'});
+  if(!response.ok)throw new Error('Soubor archivu není dostupný (HTTP '+response.status+').');
+  const archive=await response.json();
+  if(archive.year!==2026||!Array.isArray(archive.results)||archive.count!==archive.results.length)throw new Error('Archiv nemá očekávanou strukturu nebo počet výsledků nesouhlasí.');
+  const results=archive.results;
+  for(const [type,gender,title] of categories){
+   const group=results.filter(x=>x.playerType===type&&x.gender===gender).sort((a,b)=>b.pins-a.pins||a.zeros-b.zeros||b.hundreds-a.hundreds||String(a.name).localeCompare(String(b.name),'cs'));
+   const section=document.createElement('section');section.className='archive-card';
+   const h=document.createElement('h2');h.textContent=title+' ('+group.length+')';section.appendChild(h);
+   if(group.length){
+    const scroll=document.createElement('div');scroll.className='archive-scroll';
+    const table=document.createElement('table');table.className='archive-table';
+    const thead=document.createElement('thead'),head=document.createElement('tr');
+    ['Poř.','Jméno','Kuželky','Nuly','Hodovky'].forEach(t=>cell(head,t,'th'));thead.appendChild(head);table.appendChild(thead);
+    const tbody=document.createElement('tbody');
+    group.forEach((r,i)=>{const tr=document.createElement('tr');[i+1,r.name,r.pins,r.zeros,r.hundreds].forEach(v=>cell(tr,v));tbody.appendChild(tr);});
+    table.appendChild(tbody);scroll.appendChild(table);section.appendChild(scroll);
+   }else{const p=document.createElement('p');p.textContent='Zatím bez výsledků.';section.appendChild(p);}
+   container.appendChild(section);
+  }
+  summary.textContent='Celkem '+results.length+' výsledků. Stav exportu: '+new Date(archive.exportedAt).toLocaleString('cs-CZ',{timeZone:'Europe/Prague'})+'. Pořadí: více kuželek, méně nul, více hodovek.';
+  status.remove();
+ }catch(error){status.textContent='Výsledky se nepodařilo načíst: '+error.message+' Zkontrolujte, zda je JSON soubor ve stejné složce jako tato stránka.';summary.textContent='Archiv momentálně není dostupný.';}
+})();
+</script></body></html>

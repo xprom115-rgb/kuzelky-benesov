@@ -1,0 +1,218 @@
+{
+  "event": "Vánoční koulení",
+  "year": 2026,
+  "exportedAt": "2026-12-16T18:37:39.895Z",
+  "count": 21,
+  "results": [
+    {
+      "id": "main-2026-12-15_1700_d2",
+      "reservationId": "main-2026-12-15_1700_d2",
+      "name": "Viktor Kyndl",
+      "playerType": "unregistered",
+      "gender": "men",
+      "pins": 191,
+      "zeros": 13,
+      "hundreds": 0
+    },
+    {
+      "id": "main-2026-12-15_1700_d3",
+      "reservationId": "main-2026-12-15_1700_d3",
+      "name": "Adam Kyndl",
+      "playerType": "unregistered",
+      "gender": "men",
+      "pins": 301,
+      "zeros": 0,
+      "hundreds": 1
+    },
+    {
+      "id": "main-2026-12-15_1730_d1",
+      "reservationId": "main-2026-12-15_1730_d1",
+      "name": "Andrea Procházková",
+      "playerType": "registered",
+      "gender": "women",
+      "pins": 141,
+      "zeros": 15,
+      "hundreds": 0
+    },
+    {
+      "id": "main-2026-12-15_1730_d2",
+      "reservationId": "main-2026-12-15_1730_d2",
+      "name": "Miloslav Procházka",
+      "playerType": "registered",
+      "gender": "men",
+      "pins": 158,
+      "zeros": 9,
+      "hundreds": 0
+    },
+    {
+      "id": "main-2026-12-15_1730_d3",
+      "reservationId": "main-2026-12-15_1730_d3",
+      "name": "Zdeňka Pospíšilová",
+      "playerType": "registered",
+      "gender": "women",
+      "pins": 131,
+      "zeros": 14,
+      "hundreds": 1
+    },
+    {
+      "id": "main-2026-12-15_1730_d4",
+      "reservationId": "main-2026-12-15_1730_d4",
+      "name": "František Brabenec",
+      "playerType": "unregistered",
+      "gender": "men",
+      "pins": 263,
+      "zeros": 3,
+      "hundreds": 1
+    },
+    {
+      "id": "main-2026-12-15_1830_d1",
+      "reservationId": "main-2026-12-15_1830_d1",
+      "name": "Jan Urban",
+      "playerType": "registered",
+      "gender": "men",
+      "pins": 126,
+      "zeros": 10,
+      "hundreds": 0
+    },
+    {
+      "id": "main-2026-12-15_1830_d2",
+      "reservationId": "main-2026-12-15_1830_d2",
+      "name": "František Urban",
+      "playerType": "registered",
+      "gender": "men",
+      "pins": 121,
+      "zeros": 20,
+      "hundreds": 0
+    },
+    {
+      "id": "main-2026-12-15_1930_d1",
+      "reservationId": "main-2026-12-15_1930_d1",
+      "name": "Kočí Jiří",
+      "playerType": "registered",
+      "gender": "men",
+      "pins": 194,
+      "zeros": 3,
+      "hundreds": 4
+    },
+    {
+      "id": "main-2026-12-15_2000_d1",
+      "reservationId": "main-2026-12-15_2000_d1",
+      "name": "Ivan Januš",
+      "playerType": "registered",
+      "gender": "men",
+      "pins": 200,
+      "zeros": 5,
+      "hundreds": 5
+    },
+    {
+      "id": "main-2026-12-15_2030_d1",
+      "reservationId": "main-2026-12-15_2030_d1",
+      "name": "Petr Brabenec",
+      "playerType": "registered",
+      "gender": "men",
+      "pins": 187,
+      "zeros": 4,
+      "hundreds": 2
+    },
+    {
+      "id": "main-2026-12-15_2030_d2",
+      "reservationId": "main-2026-12-15_2030_d2",
+      "name": "Karel Palát",
+      "playerType": "registered",
+      "gender": "men",
+      "pins": 143,
+      "zeros": 14,
+      "hundreds": 2
+    },
+    {
+      "id": "main-2026-12-15_2030_d3",
+      "reservationId": "main-2026-12-15_2030_d3",
+      "name": "Daniel Seifert",
+      "playerType": "unregistered",
+      "gender": "men",
+      "pins": 309,
+      "zeros": 0,
+      "hundreds": 3
+    },
+    {
+      "id": "main-2026-12-15_2030_d4",
+      "reservationId": "main-2026-12-15_2030_d4",
+      "name": "Jiří Novák",
+      "playerType": "registered",
+      "gender": "men",
+      "pins": 157,
+      "zeros": 8,
+      "hundreds": 2
+    },
+    {
+      "id": "pre-2026-12-14_1800_d1",
+      "reservationId": "pre-2026-12-14_1800_d1",
+      "name": "Jitka Drábková",
+      "playerType": "registered",
+      "gender": "women",
+      "pins": 175,
+      "zeros": 5,
+      "hundreds": 2
+    },
+    {
+      "id": "pre-2026-12-14_1900_d1",
+      "reservationId": "pre-2026-12-14_1900_d1",
+      "name": "Tonda Dvořák",
+      "playerType": "unregistered",
+      "gender": "men",
+      "pins": 178,
+      "zeros": 17,
+      "hundreds": 2
+    },
+    {
+      "id": "pre-2026-12-14_1900_d2",
+      "reservationId": "pre-2026-12-14_1900_d2",
+      "name": "Teri P.",
+      "playerType": "unregistered",
+      "gender": "women",
+      "pins": 238,
+      "zeros": 1,
+      "hundreds": 2
+    },
+    {
+      "id": "pre-2026-12-14_1900_d3",
+      "reservationId": "pre-2026-12-14_1900_d3",
+      "name": "Oliver P.",
+      "playerType": "unregistered",
+      "gender": "men",
+      "pins": 214,
+      "zeros": 5,
+      "hundreds": 0
+    },
+    {
+      "id": "pre-2026-12-14_1900_d4",
+      "reservationId": "pre-2026-12-14_1900_d4",
+      "name": "Bára P",
+      "playerType": "unregistered",
+      "gender": "women",
+      "pins": 193,
+      "zeros": 13,
+      "hundreds": 0
+    },
+    {
+      "id": "pre-2026-12-14_1930_d1",
+      "reservationId": "pre-2026-12-14_1930_d1",
+      "name": "MARIE VÁŇOVÁ",
+      "playerType": "registered",
+      "gender": "women",
+      "pins": 145,
+      "zeros": 7,
+      "hundreds": 0
+    },
+    {
+      "id": "pre-2026-12-14_1930_d2",
+      "reservationId": "pre-2026-12-14_1930_d2",
+      "name": "Ladislav Kalous",
+      "playerType": "registered",
+      "gender": "men",
+      "pins": 189,
+      "zeros": 2,
+      "hundreds": 1
+    }
+  ]
+}
