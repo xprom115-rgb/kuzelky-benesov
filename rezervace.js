@@ -17,28 +17,47 @@ function fill(el,arr,value){el.innerHTML=arr.map(x=>`<option value="${x}"${x===v
 
 const modal=$("res-form"), startEl=$("f-start"), endEl=$("f-end");
 const laneEls=[...document.querySelectorAll(".f-lane")], allEl=$("f-all-lanes");
-// Povinne telefonni cislo: pole se vlozi i bez upravy rezervace.html.
+// Telefon je povinny a patri pred poznamku, vcetne jejiho popisku.
 const reservationForm=$("reservation-form");
-if(reservationForm && !$("f-phone")){
- const label=document.createElement("label");
- label.htmlFor="f-phone";
- label.textContent="Telefonní číslo *";
- const input=document.createElement("input");
- input.id="f-phone";
- input.name="phone";
- input.type="tel";
- input.required=true;
- input.autocomplete="tel";
- input.inputMode="tel";
- input.placeholder="Např. 604 123 456";
- input.maxLength=20;
- input.style.cssText="display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #aaa;border-radius:6px";
- label.style.cssText="display:block;margin:12px 0";
- label.appendChild(input);
+if(reservationForm){
+ const name=$("f-name");
+ if(name){
+  const nameLabel=name.closest("label") || (name.previousElementSibling?.tagName==="LABEL" ? name.previousElementSibling : null);
+  if(nameLabel){
+   if(nameLabel.contains(name)){
+    for(const node of nameLabel.childNodes){
+     if(node.nodeType===Node.TEXT_NODE && node.textContent.includes("Jméno")) node.textContent=node.textContent.replace(/Jméno(?:\s*\(povinné\))?/,"Jméno (povinné)");
+    }
+   }else nameLabel.textContent="Jméno (povinné)";
+  }
+  name.required=true;
+ }
  const note=$("f-note");
- const anchor=note?.closest("label") || note;
- if(anchor && reservationForm.contains(anchor)) anchor.before(label);
- else reservationForm.insertBefore(label,reservationForm.querySelector('[type="submit"]'));
+ if(note){
+  const noteLabel=note.closest("label") || (note.previousElementSibling?.tagName==="LABEL" ? note.previousElementSibling : null);
+  const anchor=noteLabel || note;
+  let phone=$("f-phone");
+  if(!phone){
+   const wrapper=document.createElement("div");
+   wrapper.id="phone-field";
+   wrapper.style.cssText="margin:12px 0";
+   const label=document.createElement("label");
+   label.htmlFor="f-phone";
+   label.textContent="Telefonní číslo (povinné)";
+   label.style.cssText="display:block;font-weight:600;margin-bottom:8px";
+   phone=document.createElement("input");
+   phone.id="f-phone";phone.name="phone";phone.type="tel";
+   phone.autocomplete="tel";phone.inputMode="tel";
+   phone.placeholder="Např. 604 123 456";phone.maxLength=20;
+   phone.style.cssText="display:block;width:100%;box-sizing:border-box;padding:10px;border:1px solid #aaa;border-radius:6px";
+   wrapper.append(label,phone);
+   anchor.before(wrapper);
+  }else{
+   const wrapper=phone.closest("#phone-field") || phone.closest("label") || phone;
+   anchor.before(wrapper);
+  }
+  phone.required=true;
+ }
 }
 function validPhone(value){return /^(?:\+420)?[1-9]\d{8}$/.test(value.replace(/[\s()-]/g,""));}
 let selectedDate="";
