@@ -17,13 +17,37 @@ function fill(el,arr,value){el.innerHTML=arr.map(x=>`<option value="${x}"${x===v
 
 const modal=$("res-form"), startEl=$("f-start"), endEl=$("f-end");
 const laneEls=[...document.querySelectorAll(".f-lane")], allEl=$("f-all-lanes");
+// Povinne telefonni cislo: pole se vlozi i bez upravy rezervace.html.
+const reservationForm=$("reservation-form");
+if(reservationForm && !$("f-phone")){
+ const label=document.createElement("label");
+ label.htmlFor="f-phone";
+ label.textContent="Telefonní číslo *";
+ const input=document.createElement("input");
+ input.id="f-phone";
+ input.name="phone";
+ input.type="tel";
+ input.required=true;
+ input.autocomplete="tel";
+ input.inputMode="tel";
+ input.placeholder="Např. 604 123 456";
+ input.maxLength=20;
+ input.style.cssText="display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #aaa;border-radius:6px";
+ label.style.cssText="display:block;margin:12px 0";
+ label.appendChild(input);
+ const note=$("f-note");
+ const anchor=note?.closest("label") || note;
+ if(anchor && reservationForm.contains(anchor)) anchor.before(label);
+ else reservationForm.insertBefore(label,reservationForm.querySelector('[type="submit"]'));
+}
+function validPhone(value){return /^(?:\+420)?[1-9]\d{8}$/.test(value.replace(/[\s()-]/g,""));}
 let selectedDate="";
 function refreshEnds(){const arr=times(true).filter(t=>toMin(t)>toMin(startEl.value));fill(endEl,arr,arr.includes(endEl.value)?endEl.value:arr[0]);}
 function syncAll(){if(!allEl)return;allEl.checked=laneEls.length>0&&laneEls.every(x=>x.checked);allEl.indeterminate=laneEls.some(x=>x.checked)&&!allEl.checked;}
 function openForm(date,lane,start){
  selectedDate=date;
  if(!modal||!startEl||!endEl||!laneEls.length){alert("Rezervační formulář není kompletní. Nahrajte současně nové soubory rezervace.html a rezervace.js.");return;}
- $("f-name").value=""; $("f-note").value="";
+ $("f-name").value=""; $("f-note").value=""; if($("f-phone")) $("f-phone").value="";
  laneEls.forEach(x=>x.checked=Number(x.value)===lane);syncAll();
  fill(startEl,times(false),start);refreshEnds();
  modal.hidden=false;modal.style.display="grid";
@@ -47,9 +71,9 @@ async function render(date){
 $("lanes")?.addEventListener("click",e=>{const b=e.target.closest?.(".slot-btn");if(!b||b.disabled||b.classList.contains("slot-blocked"))return;openForm($("date").value,Number(b.dataset.lane),b.dataset.start);});
 allEl?.addEventListener("change",()=>laneEls.forEach(x=>x.checked=allEl.checked));laneEls.forEach(x=>x.addEventListener("change",syncAll));
 startEl?.addEventListener("change",refreshEnds);$("f-cancel")?.addEventListener("click",closeForm);$("date")?.addEventListener("change",e=>render(e.target.value));
-$("reservation-form")?.addEventListener("submit",async e=>{e.preventDefault();const name=$("f-name").value.trim(),note=$("f-note").value.trim(),lanes=laneEls.filter(x=>x.checked).map(x=>Number(x.value)),start=startEl.value,end=endEl.value;
- if(name.length<2)return alert("Zadejte prosím jméno.");if(!lanes.length)return alert("Vyberte alespoň jednu dráhu.");if(toMin(start)<START||toMin(end)>END||toMin(end)<=toMin(start))return alert("Čas musí být v rozsahu 08:00–21:00.");
+$("reservation-form")?.addEventListener("submit",async e=>{e.preventDefault();const phone=$("f-phone")?.value.trim() || "",name=$("f-name").value.trim(),note=$("f-note").value.trim(),lanes=laneEls.filter(x=>x.checked).map(x=>Number(x.value)),start=startEl.value,end=endEl.value;
+ if(name.length<2)return alert("Zadejte prosím jméno.");if(!validPhone(phone))return alert("Zadejte platné telefonní číslo (9 číslic, případně s předvolbou +420).");if(!lanes.length)return alert("Vyberte alespoň jednu dráhu.");if(toMin(start)<START||toMin(end)>END||toMin(end)<=toMin(start))return alert("Čas musí být v rozsahu 08:00–21:00.");
  const rows=await rowsFor(selectedDate),bad=conflicts(rows,lanes,start,end);if(bad.length)return alert(`Obsazené dráhy: ${bad.join(", ")}.`);
- try{const r={id:code(),date:selectedDate,lanes,lane:lanes[0],start,end,name,note,createdAt:Timestamp.now()};await addDoc(collection(db,"reservations"),r);closeForm();result(r);await render(selectedDate);}catch(err){console.error(err);alert("Rezervaci se nepodařilo uložit.");}
+ try{const r={id:code(),date:selectedDate,lanes,lane:lanes[0],start,end,name,phone,note,createdAt:Timestamp.now()};await addDoc(collection(db,"reservations"),r);closeForm();result(r);await render(selectedDate);}catch(err){console.error(err);alert("Rezervaci se nepodařilo uložit.");}
 });
 window.addEventListener("load",()=>{const d=$("date"),now=new Date(),local=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);d.min=local;if(d.value)render(d.value);});
